@@ -20,7 +20,9 @@ function render() {
   if (sort.value === 'high') items.sort((a, b) => b.price - a.price);
   if (sort.value === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'id'));
 
-  document.querySelector('#result-count').textContent = `${items.length} produk`;
+  const keyword = search.value.trim();
+  document.querySelector('#result-count').textContent =
+    keyword ? `${items.length} produk untuk "${keyword}"` : `${items.length} produk`;
   document.querySelector('#empty').hidden = items.length > 0;
 
   grid.innerHTML = items.map(p => `
