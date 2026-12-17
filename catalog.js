@@ -9,7 +9,25 @@ const detail = document.querySelector('#detail');
 let category = 'Semua';
 const cats = ['Semua', 'Buku', 'Alat tulis', 'Elektronik', 'Tas', 'Praktikum', 'Lainnya'];
 
+// Simpan filter terakhir agar tidak hilang saat halaman dimuat ulang.
+function saveFilter() {
+  try {
+    sessionStorage.setItem('km-filter', JSON.stringify({ q: search.value, sort: sort.value, category }));
+  } catch { /* penyimpanan sesi tidak tersedia */ }
+}
+
+function loadFilter() {
+  try {
+    const f = JSON.parse(sessionStorage.getItem('km-filter'));
+    if (!f) return;
+    search.value = typeof f.q === 'string' ? f.q : '';
+    if ([...sort.options].some(o => o.value === f.sort)) sort.value = f.sort;
+    if (cats.includes(f.category)) category = f.category;
+  } catch { /* abaikan data filter yang rusak */ }
+}
+
 function render() {
+  saveFilter();
   const q = search.value.toLowerCase().trim();
   let items = KM.products().filter(p =>
     (category === 'Semua' || p.category === category) &&
@@ -124,4 +142,5 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+loadFilter();
 render();
