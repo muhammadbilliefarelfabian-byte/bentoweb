@@ -116,4 +116,10 @@ detail.addEventListener('click', e => {
 
 document.querySelector('#close-detail').addEventListener('click', () => detail.close());
 
+const toTop = document.querySelector('#to-top');
+window.addEventListener('scroll', () => {
+  toTop.hidden = window.scrollY < 600;
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
 render();
