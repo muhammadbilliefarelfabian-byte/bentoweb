@@ -38,8 +38,10 @@ function render() {
       </div>
     </article>`).join('');
 
+  const all = KM.products();
+  const total = c => c === 'Semua' ? all.length : all.filter(p => p.category === c).length;
   categories.innerHTML = cats.map(c =>
-    `<button class="chip ${c === category ? 'active' : ''}" data-category="${c}" aria-pressed="${c === category}">${c}</button>`
+    `<button class="chip ${c === category ? 'active' : ''}" data-category="${c}" aria-pressed="${c === category}">${c} <span class="chip-count">${total(c)}</span></button>`
   ).join('');
 }
 
