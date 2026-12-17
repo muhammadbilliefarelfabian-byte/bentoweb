@@ -16,6 +16,12 @@ Prototipe ini menggunakan HTML, CSS, dan JavaScript tanpa npm, backend, atau dat
 ## Fitur yang tersedia
 
 - Katalog produk, pencarian, filter kategori, pengurutan harga, dan detail produk.
+  - Pencarian berjalan setelah pengguna berhenti mengetik, dan jumlah hasil menampilkan kata kuncinya.
+  - Urutan tersedia untuk terbaru, harga terendah, harga tertinggi, dan nama A–Z.
+  - Setiap chip kategori menampilkan jumlah produknya, dan tombol "Reset filter" mengembalikan filter ke awal.
+  - Filter terakhir tersimpan selama sesi browser (`sessionStorage`).
+  - Dialog detail bisa ditutup dengan klik di luar kotak, dan tombolnya menandai barang yang sudah ada di keranjang.
+  - Tombol "Kembali ke atas" muncul setelah halaman digulir.
 - Form penjualan barang dengan validasi dan foto opsional.
 - Keranjang, penghapusan barang, estimasi total, dan tautan kontak penjual jika nomor tersedia.
 - Penyimpanan produk/keranjang di `localStorage` browser.
