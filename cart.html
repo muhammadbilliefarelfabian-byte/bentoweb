@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Keranjang — Kampus Mart</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="project-photo.js"></script>
+    <script defer src="shared.js"></script>
+    <script defer src="cart.js"></script>
+</head>
+
+<body>
+    <header class="nav"><a class="brand" href="index.html"><span class="logo">K</span>Kampus<span>Mart</span></a>
+        <nav><a href="index.html">Beranda</a><a href="index.html#produk">Katalog</a><a href="sell.html">Jual barang</a>
+        </nav><a class="cart-link active" href="cart.html">Keranjang <span data-count>0</span></a>
+    </header>
+    <main class="wrap subpage"><a class="muted" href="index.html#produk">← Lanjut belanja</a><span
+            class="eyebrow">PILIHAN BARANGMU</span>
+        <h1>Keranjang belanja</h1>
+        <p class="muted">Simpan barang yang kamu minati, lalu hubungi penjual untuk menyepakati transaksi.</p>
+        <div class="split">
+            <section class="panel">
+                <h2>Barang pilihan</h2>
+                <div id="cart-items"></div>
+            </section>
+            <aside class="panel tips">
+                <h2>Ringkasan</h2>
+                <div class="summary"><span>Jumlah barang</span><b id="cart-qty">0</b></div>
+                <div class="summary total"><span>Total estimasi</span><b id="cart-total">Rp0</b></div><button
+                    class="btn primary" id="checkout">Lihat panduan transaksi</button>
+                <p class="muted small">Tidak ada pembayaran online. Hubungi masing-masing penjual untuk memastikan
+                    ketersediaan.</p>
+            </aside>
+        </div>
+        <dialog id="checkout-dialog">
+            <h2>Langkah transaksi</h2>
+            <p>1. Hubungi penjual melalui tombol pada barang.</p>
+            <p>2. Konfirmasi kondisi dan ketersediaan.</p>
+            <p>3. Sepakati harga serta tempat pertemuan yang aman.</p>
+            <p>Ini hanya panduan; tidak ada pesanan atau pembayaran yang dikirim.</p><button class="btn secondary"
+                id="close-checkout">Tutup</button>
+        </dialog>
+    </main>
+    <footer><b>Kampus Mart</b><span>Marketplace mahasiswa · Prototipe project kelompok</span></footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

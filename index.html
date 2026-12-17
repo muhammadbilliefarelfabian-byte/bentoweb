@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kampus Mart — Belanja hemat mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="project-photo.js"></script>
+    <script defer src="shared.js"></script>
+    <script defer src="catalog.js"></script>
+</head>
+
+<body>
+    <header class="nav"><a class="brand" href="index.html"><span class="logo">K</span>Kampus<span>Mart</span></a>
+        <nav><a class="active" href="index.html">Beranda</a><a href="#produk">Katalog</a><a href="sell.html">Jual
+                barang</a></nav><a class="cart-link" href="cart.html">Keranjang <span data-count>0</span></a>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div><span class="eyebrow">MARKETPLACE MAHASISWA</span>
+                <h1>Barang bagus,<br>harga <em>anak kampus.</em></h1>
+                <p>Temukan perlengkapan kuliah dan barang preloved layak pakai. Hemat uang, kurangi limbah, dan bantu
+                    sesama mahasiswa.</p>
+                <div class="actions"><a class="btn primary" href="#produk">Jelajahi produk <span>→</span></a><a
+                        class="btn secondary" href="sell.html">+ Jual barang</a></div>
+                <div class="hero-note">✳ Belanja cerdas, hidup lebih hemat.</div>
+            </div>
+            <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 320">
+                    <circle cx="215" cy="155" r="133" fill="#d8edaa" />
+                    <circle cx="215" cy="155" r="111" fill="none" stroke="#a9cf83" stroke-dasharray="4 8" />
+                    <g transform="rotate(-12 140 170)">
+                        <rect x="72" y="110" width="137" height="140" rx="13" fill="#1d5945" />
+                        <rect x="80" y="117" width="120" height="125" rx="9" fill="#fbf6dc" />
+                        <rect x="92" y="128" width="96" height="103" rx="6" fill="#e4ae63" />
+                        <path d="M111 157h55m-55 12h45m-45 12h55" stroke="#fff5d8" stroke-width="5"
+                            stroke-linecap="round" />
+                    </g>
+                    <g transform="rotate(12 280 180)">
+                        <rect x="205" y="92" width="134" height="170" rx="32" fill="#e8ac66" />
+                        <path d="M242 101V82q0-25 30-25t30 25v19" fill="none" stroke="#1d5945" stroke-width="11" />
+                        <rect x="217" y="160" width="110" height="85" rx="17" fill="#c67a43" />
+                        <rect x="234" y="175" width="77" height="8" rx="4" fill="#f8da9f" />
+                        <path d="M221 132h102" stroke="#ac6739" stroke-width="4" />
+                    </g>
+                    <g transform="translate(300 43) rotate(12)">
+                        <rect width="91" height="45" rx="22" fill="#fff" /><text x="45" y="28" text-anchor="middle"
+                            fill="#1d5945" font-size="15" font-weight="bold">HEMAT!</text>
+                    </g>
+                    <path d="M47 70v28m-14-14h28M365 232v22m-11-11h22" stroke="#fff" stroke-width="4"
+                        stroke-linecap="round" />
+                </svg></div>
+        </section>
+        <section class="benefits">
+            <div><b>♻ Barang layak pakai</b><span>Gunakan kembali, lebih bijak</span></div>
+            <div><b>◎ Harga terjangkau</b><span>Ramah kantong mahasiswa</span></div>
+            <div><b>☏ Transaksi antar mahasiswa</b><span>Hubungi penjual langsung</span></div>
+        </section>
+        <section id="produk" class="products">
+            <div class="section-head">
+                <div><span class="eyebrow">TEMUKAN KEBUTUHANMU</span>
+                    <h2>Jelajahi produk</h2>
+                </div><span id="result-count" class="muted"></span>
+            </div>
+            <div class="filter"><label class="search"><span>⌕</span><input id="search" type="search"
+                        placeholder="Cari buku, kalkulator, tas..." aria-label="Cari produk"></label><select id="sort"
+                    aria-label="Urutkan produk">
+                    <option value="default">Urutkan: terbaru</option>
+                    <option value="low">Harga terendah</option>
+                    <option value="high">Harga tertinggi</option>
+                </select></div>
+            <div id="categories" class="chips"></div>
+            <div id="product-grid" class="product-grid"></div>
+            <div id="empty" class="empty" hidden>Barang tidak ditemukan. Coba kata kunci atau kategori lain.</div>
+        </section>
+    </main>
+    <footer><b>Kampus Mart</b><span>Marketplace mahasiswa · Prototipe project kelompok</span><a href="sell.html">Mulai
+            jual barang →</a></footer>
+    <dialog id="detail">
+        <div id="detail-content"></div><button class="btn secondary" id="close-detail">Tutup</button>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

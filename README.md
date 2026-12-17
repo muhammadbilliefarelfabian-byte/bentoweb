@@ -1,0 +1,60 @@
+# Kampus Mart
+
+Marketplace mahasiswa untuk jual beli barang bekas layak pakai dan perlengkapan kuliah dengan harga terjangkau.
+
+## Menjalankan aplikasi
+
+1. Buka folder `Kampus-Mart` di VS Code.
+2. Jalankan `index.html` menggunakan ekstensi Live Server, atau jalankan server lokal:
+   ```powershell
+   python -m http.server 8000
+   ```
+3. Buka `http://localhost:8000`.
+
+Prototipe ini menggunakan HTML, CSS, dan JavaScript tanpa npm, backend, atau database.
+
+## Fitur yang tersedia
+
+- Katalog produk, pencarian, filter kategori, pengurutan harga, dan detail produk.
+- Form penjualan barang dengan validasi dan foto opsional.
+- Keranjang, penghapusan barang, estimasi total, dan tautan kontak penjual jika nomor tersedia.
+- Penyimpanan produk/keranjang di `localStorage` browser.
+
+Data contoh bersifat fiktif. Data yang disimpan di `localStorage` hanya tersedia pada browser dan origin yang sama; bukan database bersama. Tidak ada autentikasi, checkout server, atau pembayaran online. Jangan gunakan prototipe ini untuk transaksi publik/nyata.
+
+## Struktur folder
+
+```text
+Kampus-Mart/
+├── index.html
+├── sell.html
+├── cart.html
+├── style.css
+├── catalog.js
+├── sell.js
+├── cart.js
+├── shared.js
+├── project-photo.js
+├── README.md
+├── .gitignore
+└── docs/
+    ├── PANDUAN_COMMIT.md
+    └── PEMBAGIAN_KERJA.md
+```
+
+File sumber aplikasi sengaja dipertahankan di root agar semua referensi CSS dan JavaScript pada HTML tetap berjalan. Folder duplikat dan metadata Git yang tertanam di dalam subfolder tidak disertakan.
+
+## Kolaborasi GitHub
+
+- Gunakan satu repository GitHub bersama.
+- Setiap anggota clone repository ke komputernya sendiri.
+- Setiap anggota membuat branch sendiri dan commit menggunakan akun GitHub masing-masing.
+- Jangan mengirim folder `.git` melalui ZIP atau menyalin repository ke dalam repository lain.
+- Sebelum mulai bekerja, sinkronkan branch dengan `main`. Baca `docs/PANDUAN_COMMIT.md`.
+- Hindari mengedit file yang sama secara bersamaan. `style.css` dan `shared.js` merupakan file bersama; koordinasikan perubahan sebelum mengeditnya.
+
+Pembagian kerja awal ada di `docs/PEMBAGIAN_KERJA.md`. Sesuaikan dengan pekerjaan yang benar-benar dilakukan anggota. Jangan membuat commit atau mengklaim kontribusi atas pekerjaan yang tidak dilakukan sendiri.
+
+## Batasan dan aset foto
+
+Foto produk dapat memerlukan koneksi internet karena sumber foto eksternal. Periksa lisensi dan atribusi sebelum memublikasikan repository. Jangan menambahkan foto atau data pribadi tanpa izin.
