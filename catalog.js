@@ -65,6 +65,14 @@ categories.addEventListener('click', e => {
   }
 });
 
+document.querySelector('#reset-filter').addEventListener('click', () => {
+  search.value = '';
+  sort.value = 'default';
+  category = 'Semua';
+  render();
+  KM.toast('Filter dikembalikan ke awal.');
+});
+
 grid.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
