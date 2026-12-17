@@ -57,7 +57,12 @@ function showDetail(p) {
   detail.showModal();
 }
 
-search.addEventListener('input', render);
+// Tunggu pengguna berhenti mengetik sebelum menyaring ulang katalog.
+let searchTimer;
+search.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 250);
+});
 sort.addEventListener('change', render);
 
 categories.addEventListener('click', e => {
