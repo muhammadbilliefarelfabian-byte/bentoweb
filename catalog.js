@@ -98,6 +98,15 @@ grid.addEventListener('click', e => {
 });
 
 detail.addEventListener('click', e => {
+  // Klik pada latar di luar kotak dialog menutup detail produk.
+  if (e.target === detail) {
+    const box = detail.getBoundingClientRect();
+    const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+    if (outside) {
+      detail.close();
+      return;
+    }
+  }
   const b = e.target.closest('[data-add]');
   if (b) {
     KM.add(b.dataset.add);
