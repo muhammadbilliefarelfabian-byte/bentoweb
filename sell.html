@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Jual Barang — Kampus Mart</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="project-photo.js"></script>
+    <script defer src="shared.js"></script>
+    <script defer src="sell.js"></script>
+</head>
+
+<body>
+    <header class="nav"><a class="brand" href="index.html"><span class="logo">K</span>Kampus<span>Mart</span></a>
+        <nav><a href="index.html">Beranda</a><a href="index.html#produk">Katalog</a><a class="active"
+                href="sell.html">Jual barang</a></nav><a class="cart-link" href="cart.html">Keranjang <span
+                data-count>0</span></a>
+    </header>
+    <main class="wrap subpage"><a class="muted" href="index.html">← Kembali ke beranda</a><span class="eyebrow">BERI
+            BARANGMU KESEMPATAN KEDUA</span>
+        <h1>Jual barang</h1>
+        <p class="muted">Isi informasi produk dengan jujur agar calon pembeli dapat mengenali barangmu.</p>
+        <div class="split">
+            <form id="sell-form" class="panel form">
+                <h2>Informasi produk</h2><label>Nama barang<input name="name" required maxlength="80"
+                        placeholder="Contoh: Buku Algoritma"></label>
+                <div class="form-row"><label>Kategori<select name="category" required>
+                            <option value="">Pilih kategori</option>
+                            <option>Buku</option>
+                            <option>Alat tulis</option>
+                            <option>Elektronik</option>
+                            <option>Tas</option>
+                            <option>Praktikum</option>
+                            <option>Lainnya</option>
+                        </select></label><label>Kondisi<select name="condition" required>
+                            <option value="">Pilih kondisi</option>
+                            <option>Seperti baru</option>
+                            <option>Bekas baik</option>
+                            <option>Baru</option>
+                        </select></label></div><label>Harga (Rp)<input name="price" type="number" min="1"
+                        max="100000000" step="1" required placeholder="35000"></label><label>Deskripsi<textarea
+                        name="description" minlength="10" maxlength="500" required rows="4"
+                        placeholder="Jelaskan kondisi dan detail barang (minimal 10 karakter)."></textarea></label>
+                <div class="form-row"><label>Nama penjual<input name="seller" required maxlength="60"
+                            placeholder="Nama kamu"></label><label>Nomor WhatsApp (opsional)<input name="phone"
+                            type="tel" pattern="[0-9+ ()-]{8,20}" placeholder="08xxxxxxxxxx"></label></div><label>Foto
+                    barang (opsional, maks. 500 KB)<input id="photo" type="file"
+                        accept="image/png,image/jpeg,image/webp"></label>
+                <p class="muted small">Data tersimpan di browser ini saja. Jangan masukkan data pribadi orang lain.</p>
+                <button class="btn primary" type="submit">Publikasikan barang →</button>
+                <p id="form-message" role="status"></p>
+            </form>
+            <aside class="panel tips">
+                <h2>Tips berjualan</h2>
+                <p>01 · Gunakan foto barang yang jelas.</p>
+                <p>02 · Jelaskan kondisi barang apa adanya.</p>
+                <p>03 · Tentukan harga yang wajar.</p>
+                <p>04 · Sepakati transaksi di tempat aman.</p>
+            </aside>
+        </div>
+    </main>
+    <footer><b>Kampus Mart</b><span>Marketplace mahasiswa · Prototipe project kelompok</span></footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
