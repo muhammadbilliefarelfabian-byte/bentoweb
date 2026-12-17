@@ -18,6 +18,7 @@ function render() {
 
   if (sort.value === 'low') items.sort((a, b) => a.price - b.price);
   if (sort.value === 'high') items.sort((a, b) => b.price - a.price);
+  if (sort.value === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'id'));
 
   document.querySelector('#result-count').textContent = `${items.length} produk`;
   document.querySelector('#empty').hidden = items.length > 0;
