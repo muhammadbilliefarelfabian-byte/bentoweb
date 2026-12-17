@@ -53,8 +53,14 @@ function showDetail(p) {
     <p>${KM.esc(p.description)}</p>
     <p class="muted">Penjual: ${KM.esc(p.seller)}</p>
     ${KM.contact(p)}<br>
-    <button class="btn primary" data-add="${KM.esc(p.id)}">+ Keranjang</button>`;
+    ${addButton(p.id)}`;
   detail.showModal();
+}
+
+function addButton(id) {
+  return KM.cart().includes(id)
+    ? '<button class="btn secondary" disabled>✓ Sudah di keranjang</button>'
+    : `<button class="btn primary" data-add="${KM.esc(id)}">+ Keranjang</button>`;
 }
 
 // Tunggu pengguna berhenti mengetik sebelum menyaring ulang katalog.
@@ -93,7 +99,10 @@ grid.addEventListener('click', e => {
 
 detail.addEventListener('click', e => {
   const b = e.target.closest('[data-add]');
-  if (b) KM.add(b.dataset.add);
+  if (b) {
+    KM.add(b.dataset.add);
+    b.outerHTML = addButton(b.dataset.add);
+  }
 });
 
 document.querySelector('#close-detail').addEventListener('click', () => detail.close());
