@@ -917,3 +917,15 @@ dialog .btn {
 .empty .btn {
     margin-top: 14px
 }
+
+/* Label untuk barang yang diunggah pengguna lewat form jual barang */
+.badge-new {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 20px;
+    background: var(--lime);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800
+}

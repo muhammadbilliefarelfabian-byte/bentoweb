@@ -73,12 +73,17 @@ function highlight(text, q) {
     .join('');
 }
 
+// Barang dari form jual barang memakai id berawalan "u", berbeda dari data contoh.
+function isUserProduct(p) {
+  return p.id.startsWith('u');
+}
+
 function productCard(p, q = '') {
   return `
     <article class="product">
       ${KM.art(p)}
       <div class="product-body">
-        <span class="category">${KM.esc(p.category)}</span>
+        <span class="category">${KM.esc(p.category)}</span>${isUserProduct(p) ? '<span class="badge-new">Baru diunggah</span>' : ''}
         <h3>${highlight(p.name, q)}</h3>
         <div class="price">${KM.money(p.price)}</div>
         <div class="seller">Penjual: ${highlight(p.seller, q)}</div>
