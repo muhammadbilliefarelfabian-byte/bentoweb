@@ -264,3 +264,13 @@ function readPublished() {
 
 const published = readPublished();
 if (published) KM.toast(`"${published.name}" berhasil dipublikasikan.`);
+
+// Sorot kartu barang yang baru dipublikasikan agar mudah ditemukan di katalog.
+if (published && typeof published.id === 'string') {
+  const button = grid.querySelector(`[data-detail="${CSS.escape(published.id)}"]`);
+  const card = button && button.closest('.product');
+  if (card) {
+    card.classList.add('just-published');
+    card.scrollIntoView({ block: 'center' });
+  }
+}

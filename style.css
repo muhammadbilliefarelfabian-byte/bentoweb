@@ -1034,3 +1034,16 @@ dialog .btn {
 .card-preview .product {
     max-width: 280px
 }
+
+/* Sorotan sementara untuk barang yang baru dipublikasikan */
+.product.just-published {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+    animation: publish-glow 1.2s ease-in-out 2
+}
+
+@keyframes publish-glow {
+    50% {
+        box-shadow: 0 0 0 10px var(--lime)
+    }
+}
