@@ -26,24 +26,25 @@ function loadFilter() {
   } catch { /* abaikan data filter yang rusak */ }
 }
 
-function render() {
-  saveFilter();
-  const q = search.value.toLowerCase().trim();
-  let items = KM.products().filter(p =>
+// Saring produk berdasarkan kategori aktif dan kata kunci pencarian.
+function filterProducts(products, q) {
+  return products.filter(p =>
     (category === 'Semua' || p.category === category) &&
     [p.name, p.description, p.category].some(s => String(s).toLowerCase().includes(q))
   );
+}
 
-  if (sort.value === 'low') items.sort((a, b) => a.price - b.price);
-  if (sort.value === 'high') items.sort((a, b) => b.price - a.price);
-  if (sort.value === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+// Urutkan salinan daftar produk sesuai pilihan dropdown urutkan.
+function sortProducts(items, mode) {
+  const sorted = [...items];
+  if (mode === 'low') sorted.sort((a, b) => a.price - b.price);
+  if (mode === 'high') sorted.sort((a, b) => b.price - a.price);
+  if (mode === 'name') sorted.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+  return sorted;
+}
 
-  const keyword = search.value.trim();
-  document.querySelector('#result-count').textContent =
-    keyword ? `${items.length} produk untuk "${keyword}"` : `${items.length} produk`;
-  document.querySelector('#empty').hidden = items.length > 0;
-
-  grid.innerHTML = items.map(p => `
+function productCard(p) {
+  return `
     <article class="product">
       ${KM.art(p)}
       <div class="product-body">
@@ -56,7 +57,20 @@ function render() {
           <button class="btn primary" data-add="${KM.esc(p.id)}">+ Keranjang</button>
         </div>
       </div>
-    </article>`).join('');
+    </article>`;
+}
+
+function render() {
+  saveFilter();
+  const q = search.value.toLowerCase().trim();
+  const items = sortProducts(filterProducts(KM.products(), q), sort.value);
+
+  const keyword = search.value.trim();
+  document.querySelector('#result-count').textContent =
+    keyword ? `${items.length} produk untuk "${keyword}"` : `${items.length} produk`;
+  document.querySelector('#empty').hidden = items.length > 0;
+
+  grid.innerHTML = items.map(productCard).join('');
 
   const all = KM.products();
   const total = c => c === 'Semua' ? all.length : all.filter(p => p.category === c).length;
