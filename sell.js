@@ -51,6 +51,17 @@ photoInput.addEventListener('change', async () => {
   } catch { /* pratinjau dilewati jika foto gagal dibaca */ }
 });
 
+function clearPhoto() {
+  photoInput.value = '';
+  preview.hidden = true;
+  preview.querySelector('img').removeAttribute('src');
+}
+
+document.querySelector('#remove-photo').addEventListener('click', () => {
+  clearPhoto();
+  photoInput.focus();
+});
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
