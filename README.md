@@ -17,7 +17,12 @@ Prototipe ini menggunakan HTML, CSS, dan JavaScript tanpa npm, backend, atau dat
 
 - Katalog produk, pencarian, filter kategori, pengurutan harga, dan detail produk.
   - Pencarian berjalan setelah pengguna berhenti mengetik, dan jumlah hasil menampilkan kata kuncinya.
-  - Urutan tersedia untuk terbaru, harga terendah, harga tertinggi, dan nama A–Z.
+  - Pencarian mencocokkan nama barang, deskripsi, kategori, dan nama penjual. Kata kunci yang cocok disorot, dan tombol `/` langsung memindahkan fokus ke kolom pencarian.
+  - Urutan tersedia untuk terbaru, harga terendah, harga tertinggi, nama A–Z, dan nama Z–A.
+  - Filter kondisi barang (Baru, Seperti baru, Bekas baik) dan batas harga (sampai Rp25.000, Rp50.000, atau Rp100.000).
+  - Produk tampil 8 per halaman dengan tombol "Muat lebih banyak".
+  - Barang unggahan pengguna diberi label "Baru diunggah". Foto atau nama produk bisa diklik untuk membuka detail, yang juga menampilkan kategori dan kondisi.
+  - Data produk yang rusak di `localStorage` diabaikan agar katalog tetap tampil.
   - Setiap chip kategori menampilkan jumlah produknya, dan tombol "Reset filter" mengembalikan filter ke awal.
   - Filter terakhir tersimpan selama sesi browser (`sessionStorage`).
   - Dialog detail bisa ditutup dengan klik di luar kotak, dan tombolnya menandai barang yang sudah ada di keranjang.
@@ -41,11 +46,12 @@ Kampus-Mart/
 ├── cart.js
 ├── shared.js
 ├── project-photo.js
+├── favicon.svg
 ├── README.md
 ├── .gitignore
-└── docs/
-    ├── PANDUAN_COMMIT.md
-    └── PEMBAGIAN_KERJA.md
+└── dokumentasi/
+    ├── billie/
+    └── kadek/
 ```
 
 File sumber aplikasi sengaja dipertahankan di root agar semua referensi CSS dan JavaScript pada HTML tetap berjalan. Folder duplikat dan metadata Git yang tertanam di dalam subfolder tidak disertakan.
@@ -56,10 +62,10 @@ File sumber aplikasi sengaja dipertahankan di root agar semua referensi CSS dan 
 - Setiap anggota clone repository ke komputernya sendiri.
 - Setiap anggota membuat branch sendiri dan commit menggunakan akun GitHub masing-masing.
 - Jangan mengirim folder `.git` melalui ZIP atau menyalin repository ke dalam repository lain.
-- Sebelum mulai bekerja, sinkronkan branch dengan `main`. Baca `docs/PANDUAN_COMMIT.md`.
+- Sebelum mulai bekerja, sinkronkan branch dengan `main`.
 - Hindari mengedit file yang sama secara bersamaan. `style.css` dan `shared.js` merupakan file bersama; koordinasikan perubahan sebelum mengeditnya.
 
-Pembagian kerja awal ada di `docs/PEMBAGIAN_KERJA.md`. Sesuaikan dengan pekerjaan yang benar-benar dilakukan anggota. Jangan membuat commit atau mengklaim kontribusi atas pekerjaan yang tidak dilakukan sendiri.
+Dokumentasi tiap anggota ada di folder `dokumentasi/`. Sesuaikan pembagian kerja dengan pekerjaan yang benar-benar dilakukan anggota. Jangan membuat commit atau mengklaim kontribusi atas pekerjaan yang tidak dilakukan sendiri.
 
 ## Batasan dan aset foto
 
