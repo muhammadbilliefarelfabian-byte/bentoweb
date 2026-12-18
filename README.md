@@ -23,11 +23,19 @@ Prototipe ini menggunakan HTML, CSS, dan JavaScript tanpa npm, backend, atau dat
   - Produk tampil 8 per halaman dengan tombol "Muat lebih banyak".
   - Barang unggahan pengguna diberi label "Baru diunggah". Foto atau nama produk bisa diklik untuk membuka detail, yang juga menampilkan kategori dan kondisi.
   - Data produk yang rusak di `localStorage` diabaikan agar katalog tetap tampil.
-  - Setiap chip kategori menampilkan jumlah produknya, dan tombol "Reset filter" mengembalikan filter ke awal.
+  - Setiap chip kategori menampilkan jumlah produknya. Tombol "Reset filter" hanya aktif saat ada filter yang dipakai dan mengembalikan semua filter (termasuk kondisi dan harga) ke awal.
   - Filter terakhir tersimpan selama sesi browser (`sessionStorage`).
   - Dialog detail bisa ditutup dengan klik di luar kotak, dan tombolnya menandai barang yang sudah ada di keranjang.
-  - Tombol "Kembali ke atas" muncul setelah halaman digulir.
+  - Tombol "Kembali ke atas" muncul setelah halaman digulir dan naik saat footer terlihat agar tidak menutupi teksnya.
+  - Setelah barang dipublikasikan, katalog menampilkan notifikasi berhasil dan menyorot kartu barang baru.
 - Form penjualan barang dengan validasi dan foto opsional.
+  - Pesan kesalahan tampil di bawah setiap kolom yang salah, dan kolom wajib ditandai bintang.
+  - Foto diperiksa saat dipilih (JPG, PNG, atau WebP maksimal 500 KB), ditampilkan sebagai pratinjau, dan bisa dihapus.
+  - Penghitung karakter deskripsi, pratinjau harga dalam rupiah, dan petunjuk nomor WhatsApp yang akan dipakai pembeli.
+  - Pratinjau kartu produk diperbarui saat form diisi.
+  - Draf isian (tanpa foto) tersimpan otomatis di `localStorage` dan bisa dikosongkan dengan tombol "Kosongkan form".
+  - Tombol publikasi dinonaktifkan selama proses simpan agar barang tidak tersimpan dua kali.
+  - Bagian "Barang yang kamu jual" menampilkan barang yang dipublikasikan dari browser ini, lengkap dengan tombol hapus berkonfirmasi.
 - Keranjang, penghapusan barang, estimasi total, dan tautan kontak penjual jika nomor tersedia.
 - Penyimpanan produk/keranjang di `localStorage` browser.
 
