@@ -236,3 +236,13 @@ document.addEventListener('keydown', e => {
   search.focus();
   search.select();
 });
+
+// Tandai menu Katalog di navigasi selama bagian katalog terlihat di layar.
+const navHome = document.querySelector('.nav nav a[href="index.html"]');
+const navCatalog = document.querySelector('.nav nav a[href="#produk"]');
+if ('IntersectionObserver' in window && navHome && navCatalog) {
+  new IntersectionObserver(([entry]) => {
+    navCatalog.classList.toggle('active', entry.isIntersecting);
+    navHome.classList.toggle('active', !entry.isIntersecting);
+  }, { rootMargin: '-40% 0px -40% 0px' }).observe(document.querySelector('#produk'));
+}
