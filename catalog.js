@@ -4,6 +4,7 @@ const grid = document.querySelector('#product-grid');
 const search = document.querySelector('#search');
 const sort = document.querySelector('#sort');
 const conditionFilter = document.querySelector('#condition-filter');
+const priceFilter = document.querySelector('#price-filter');
 const categories = document.querySelector('#categories');
 const detail = document.querySelector('#detail');
 
@@ -13,7 +14,7 @@ const cats = ['Semua', 'Buku', 'Alat tulis', 'Elektronik', 'Tas', 'Praktikum', '
 // Simpan filter terakhir agar tidak hilang saat halaman dimuat ulang.
 function saveFilter() {
   try {
-    sessionStorage.setItem('km-filter', JSON.stringify({ q: search.value, sort: sort.value, category, condition: conditionFilter.value }));
+    sessionStorage.setItem('km-filter', JSON.stringify({ q: search.value, sort: sort.value, category, condition: conditionFilter.value, maxPrice: priceFilter.value }));
   } catch { /* penyimpanan sesi tidak tersedia */ }
 }
 
@@ -25,6 +26,7 @@ function loadFilter() {
     if ([...sort.options].some(o => o.value === f.sort)) sort.value = f.sort;
     if (cats.includes(f.category)) category = f.category;
     if ([...conditionFilter.options].some(o => o.value === f.condition)) conditionFilter.value = f.condition;
+    if ([...priceFilter.options].some(o => o.value === f.maxPrice)) priceFilter.value = f.maxPrice;
   } catch { /* abaikan data filter yang rusak */ }
 }
 
@@ -39,12 +41,14 @@ function availableProducts() {
   return KM.products().filter(isValidProduct);
 }
 
-// Saring produk berdasarkan kategori aktif, kondisi barang, dan kata kunci pencarian.
+// Saring produk berdasarkan kategori aktif, kondisi, batas harga, dan kata kunci pencarian.
 function filterProducts(products, q) {
   const condition = conditionFilter.value;
+  const maxPrice = Number(priceFilter.value) || Infinity;
   return products.filter(p =>
     (category === 'Semua' || p.category === category) &&
     (!condition || p.condition === condition) &&
+    Number(p.price) <= maxPrice &&
     [p.name, p.description, p.category, p.seller].some(s => String(s ?? '').toLowerCase().includes(q))
   );
 }
@@ -132,6 +136,7 @@ search.addEventListener('input', () => {
 });
 sort.addEventListener('change', render);
 conditionFilter.addEventListener('change', render);
+priceFilter.addEventListener('change', render);
 
 categories.addEventListener('click', e => {
   const b = e.target.closest('[data-category]');
