@@ -88,8 +88,8 @@ function productCard(p, q = '') {
         <div class="price">${KM.money(p.price)}</div>
         <div class="seller">Penjual: ${highlight(p.seller, q)}</div>
         <div class="product-actions">
-          <button class="btn secondary" data-detail="${KM.esc(p.id)}">Detail</button>
-          <button class="btn primary" data-add="${KM.esc(p.id)}">+ Keranjang</button>
+          <button class="btn secondary" data-detail="${KM.esc(p.id)}" aria-label="Lihat detail ${KM.esc(p.name)}">Detail</button>
+          <button class="btn primary" data-add="${KM.esc(p.id)}" aria-label="Tambah ${KM.esc(p.name)} ke keranjang">+ Keranjang</button>
         </div>
       </div>
     </article>`;
