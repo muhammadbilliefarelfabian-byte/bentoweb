@@ -73,7 +73,8 @@ function productCard(p) {
 
 function render() {
   saveFilter();
-  const q = search.value.toLowerCase().trim();
+  // Spasi ganda di kata kunci dirapikan agar "buku  algoritma" tetap ditemukan.
+  const q = search.value.toLowerCase().trim().replace(/\s+/g, ' ');
   const items = sortProducts(filterProducts(availableProducts(), q), sort.value);
 
   const keyword = search.value.trim();
