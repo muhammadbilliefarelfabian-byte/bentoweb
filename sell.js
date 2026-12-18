@@ -339,8 +339,26 @@ form.addEventListener('submit', async e => {
   submitButton.textContent = submitLabel;
 });
 
+// Daftar barang yang sudah dipublikasikan dari browser ini (tersimpan di km-products).
+const myListings = document.querySelector('#my-listings');
+
+function renderMyListings() {
+  const items = KM.read('km-products', [])
+    .filter(p => p && typeof p.id === 'string' && typeof p.name === 'string');
+  document.querySelector('#my-listings-empty').hidden = items.length > 0;
+  myListings.innerHTML = items.map(p => `
+    <li>
+      <div>
+        <b>${KM.esc(p.name)}</b>
+        <span class="muted small">${KM.esc(p.category)} · ${KM.esc(p.condition)}</span>
+      </div>
+      <span class="price">${KM.money(Number(p.price) || 0)}</span>
+    </li>`).join('');
+}
+
 if (loadDraft()) msg.textContent = 'Draf sebelumnya dipulihkan. Foto perlu dipilih ulang.';
 updateDescriptionCount();
 updatePricePreview();
 updatePhoneHint();
 updateCardPreview();
+renderMyListings();
