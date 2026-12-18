@@ -90,7 +90,14 @@ function productCard(p, q = '') {
     </article>`;
 }
 
-function render() {
+// Produk ditampilkan bertahap agar halaman tetap ringan saat barang semakin banyak.
+const PAGE_SIZE = 8;
+let shown = PAGE_SIZE;
+const loadMore = document.querySelector('#load-more');
+
+// keepPage = true hanya dipakai tombol "Muat lebih banyak"; perubahan filter kembali ke halaman awal.
+function render(keepPage) {
+  if (keepPage !== true) shown = PAGE_SIZE;
   saveFilter();
   // Spasi ganda di kata kunci dirapikan agar "buku  algoritma" tetap ditemukan.
   const q = search.value.toLowerCase().trim().replace(/\s+/g, ' ');
@@ -101,7 +108,10 @@ function render() {
     keyword ? `${items.length} produk untuk "${keyword}"` : `${items.length} produk`;
   document.querySelector('#empty').hidden = items.length > 0;
 
-  grid.innerHTML = items.map(p => productCard(p, q)).join('');
+  grid.innerHTML = items.slice(0, shown).map(p => productCard(p, q)).join('');
+  const remaining = items.length - shown;
+  loadMore.parentElement.hidden = remaining <= 0;
+  loadMore.textContent = `Muat lebih banyak (${Math.min(remaining, PAGE_SIZE)} lagi)`;
 
   const all = availableProducts();
   const total = c => c === 'Semua' ? all.length : all.filter(p => p.category === c).length;
@@ -137,6 +147,10 @@ search.addEventListener('input', () => {
 sort.addEventListener('change', render);
 conditionFilter.addEventListener('change', render);
 priceFilter.addEventListener('change', render);
+loadMore.addEventListener('click', () => {
+  shown += PAGE_SIZE;
+  render(true);
+});
 
 categories.addEventListener('click', e => {
   const b = e.target.closest('[data-category]');
