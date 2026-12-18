@@ -993,3 +993,9 @@ dialog .btn {
 .char-count.too-short {
     color: #b42318
 }
+
+.field-hint {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600
+}

@@ -91,6 +91,17 @@ function updateDescriptionCount() {
 
 description.addEventListener('input', updateDescriptionCount);
 
+// Tampilkan harga dalam format rupiah agar jumlah nol tidak salah ketik.
+const price = form.elements.price;
+const pricePreview = document.querySelector('#price-preview');
+
+function updatePricePreview() {
+  const value = Number(price.value);
+  pricePreview.textContent = price.value && value > 0 ? `Tampil di katalog: ${KM.money(value)}` : '';
+}
+
+price.addEventListener('input', updatePricePreview);
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
