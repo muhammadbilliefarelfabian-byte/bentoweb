@@ -129,6 +129,7 @@ function render(keepPage) {
 function showDetail(p) {
   document.querySelector('#detail-content').innerHTML = `
     ${KM.art(p)}
+    <span class="category">${KM.esc(p.category)} · ${KM.esc(p.condition)}</span>
     <h2>${KM.esc(p.name)}</h2>
     <div class="price">${KM.money(p.price)}</div>
     <p>${KM.esc(p.description)}</p>
