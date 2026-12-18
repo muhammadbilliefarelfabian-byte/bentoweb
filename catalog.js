@@ -181,14 +181,22 @@ document.querySelector('#reset-filter').addEventListener('click', () => {
   KM.toast('Filter dikembalikan ke awal.');
 });
 
+function openDetail(id) {
+  const p = availableProducts().find(p => p.id === id);
+  if (p) showDetail(p);
+}
+
 grid.addEventListener('click', e => {
+  // Klik pada foto atau nama produk juga membuka detail, sama seperti tombol Detail.
+  const card = e.target.closest('.product');
+  if (card && e.target.closest('.product-art, h3')) {
+    openDetail(card.querySelector('[data-detail]').dataset.detail);
+    return;
+  }
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.add) KM.add(b.dataset.add);
-  if (b.dataset.detail) {
-    const p = availableProducts().find(p => p.id === b.dataset.detail);
-    if (p) showDetail(p);
-  }
+  if (b.dataset.detail) openDetail(b.dataset.detail);
 });
 
 detail.addEventListener('click', e => {
