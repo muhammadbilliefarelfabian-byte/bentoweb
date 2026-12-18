@@ -102,6 +102,45 @@ function updatePricePreview() {
 
 price.addEventListener('input', updatePricePreview);
 
+// Simpan draf isian (tanpa foto) agar tidak hilang saat halaman tertutup atau dimuat ulang.
+const DRAFT_KEY = 'km-sell-draft';
+const DRAFT_FIELDS = ['name', 'category', 'condition', 'price', 'description', 'seller', 'phone'];
+
+function saveDraft() {
+  const draft = {};
+  DRAFT_FIELDS.forEach(name => { draft[name] = form.elements[name].value; });
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch { /* penyimpanan tidak tersedia, draf dilewati */ }
+}
+
+function loadDraft() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+    if (!draft || typeof draft !== 'object') return false;
+    let restored = false;
+    DRAFT_FIELDS.forEach(name => {
+      if (typeof draft[name] === 'string' && draft[name] !== '') {
+        form.elements[name].value = draft[name];
+        restored = true;
+      }
+    });
+    return restored;
+  } catch {
+    return false;
+  }
+}
+
+function clearDraft() {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+  } catch { /* tidak ada draf yang perlu dihapus */ }
+}
+
+form.addEventListener('input', e => {
+  if (DRAFT_FIELDS.includes(e.target.name)) saveDraft();
+});
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
@@ -136,7 +175,12 @@ form.addEventListener('submit', async e => {
     msg.textContent = 'Penyimpanan penuh atau tidak tersedia. Coba foto lebih kecil.';
     return;
   }
+  clearDraft();
   form.reset();
   msg.textContent = 'Barang berhasil disimpan. Mengarahkan ke katalog...';
   location.href = 'index.html#produk';
 });
+
+if (loadDraft()) msg.textContent = 'Draf sebelumnya dipulihkan. Foto perlu dipilih ulang.';
+updateDescriptionCount();
+updatePricePreview();
