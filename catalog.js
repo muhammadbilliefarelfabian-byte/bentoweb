@@ -26,6 +26,17 @@ function loadFilter() {
   } catch { /* abaikan data filter yang rusak */ }
 }
 
+// Data di localStorage bisa rusak atau diubah manual; abaikan produk yang tidak lengkap.
+function isValidProduct(p) {
+  return Boolean(p) && typeof p === 'object' &&
+    typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim() !== '' &&
+    Number.isFinite(Number(p.price));
+}
+
+function availableProducts() {
+  return KM.products().filter(isValidProduct);
+}
+
 // Saring produk berdasarkan kategori aktif dan kata kunci pencarian.
 function filterProducts(products, q) {
   return products.filter(p =>
@@ -63,7 +74,7 @@ function productCard(p) {
 function render() {
   saveFilter();
   const q = search.value.toLowerCase().trim();
-  const items = sortProducts(filterProducts(KM.products(), q), sort.value);
+  const items = sortProducts(filterProducts(availableProducts(), q), sort.value);
 
   const keyword = search.value.trim();
   document.querySelector('#result-count').textContent =
@@ -72,7 +83,7 @@ function render() {
 
   grid.innerHTML = items.map(productCard).join('');
 
-  const all = KM.products();
+  const all = availableProducts();
   const total = c => c === 'Semua' ? all.length : all.filter(p => p.category === c).length;
   categories.innerHTML = cats.map(c =>
     `<button class="chip ${c === category ? 'active' : ''}" data-category="${c}" aria-pressed="${c === category}">${c} <span class="chip-count">${total(c)}</span></button>`
@@ -126,7 +137,7 @@ grid.addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.add) KM.add(b.dataset.add);
   if (b.dataset.detail) {
-    const p = KM.products().find(p => p.id === b.dataset.detail);
+    const p = availableProducts().find(p => p.id === b.dataset.detail);
     if (p) showDetail(p);
   }
 });
