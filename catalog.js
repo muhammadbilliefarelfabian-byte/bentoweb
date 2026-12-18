@@ -125,6 +125,7 @@ function render(keepPage) {
   categories.innerHTML = cats.map(c =>
     `<button class="chip ${c === category ? 'active' : ''}" data-category="${c}" aria-pressed="${c === category}">${c} <span class="chip-count">${total(c)}</span></button>`
   ).join('');
+  updateResetButton();
 }
 
 function showDetail(p) {
@@ -174,6 +175,14 @@ categories.addEventListener('click', e => {
   }
 });
 
+// Tombol Reset filter hanya aktif jika ada filter yang sedang dipakai.
+const resetButton = document.querySelector('#reset-filter');
+
+function updateResetButton() {
+  resetButton.disabled = !(search.value.trim() || sort.value !== 'default' || category !== 'Semua' ||
+    conditionFilter.value || priceFilter.value);
+}
+
 document.querySelector('#reset-filter').addEventListener('click', () => {
   search.value = '';
   sort.value = 'default';
@@ -182,6 +191,8 @@ document.querySelector('#reset-filter').addEventListener('click', () => {
   category = 'Semua';
   render();
   KM.toast('Filter dikembalikan ke awal.');
+  // Tombol menjadi nonaktif setelah reset, jadi fokus dipindah ke kolom pencarian.
+  search.focus();
 });
 
 function openDetail(id) {
