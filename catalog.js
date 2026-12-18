@@ -226,3 +226,13 @@ toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smoot
 
 loadFilter();
 render();
+
+// Pintasan keyboard: tekan "/" untuk langsung mengetik di kolom pencarian.
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = e.target.closest('input, textarea, select, [contenteditable]');
+  if (typing || detail.open) return;
+  e.preventDefault();
+  search.focus();
+  search.select();
+});
