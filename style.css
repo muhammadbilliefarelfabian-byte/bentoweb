@@ -1019,3 +1019,8 @@ dialog .btn {
     border-color: #b42318;
     background: #fff7f6
 }
+
+.required {
+    color: #b42318;
+    margin-left: 2px
+}

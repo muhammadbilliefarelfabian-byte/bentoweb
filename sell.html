@@ -23,9 +23,10 @@
         <p class="muted">Isi informasi produk dengan jujur agar calon pembeli dapat mengenali barangmu.</p>
         <div class="split">
             <form id="sell-form" class="panel form">
-                <h2>Informasi produk</h2><label>Nama barang<input name="name" required maxlength="80"
+                <h2>Informasi produk</h2>
+                <p class="muted small">Kolom bertanda <span class="required">*</span> wajib diisi.</p><label><span>Nama barang<span class="required" aria-hidden="true">*</span></span><input name="name" required maxlength="80"
                         placeholder="Contoh: Buku Algoritma"></label>
-                <div class="form-row"><label>Kategori<select name="category" required>
+                <div class="form-row"><label><span>Kategori<span class="required" aria-hidden="true">*</span></span><select name="category" required>
                             <option value="">Pilih kategori</option>
                             <option>Buku</option>
                             <option>Alat tulis</option>
@@ -33,18 +34,18 @@
                             <option>Tas</option>
                             <option>Praktikum</option>
                             <option>Lainnya</option>
-                        </select></label><label>Kondisi<select name="condition" required>
+                        </select></label><label><span>Kondisi<span class="required" aria-hidden="true">*</span></span><select name="condition" required>
                             <option value="">Pilih kondisi</option>
                             <option>Seperti baru</option>
                             <option>Bekas baik</option>
                             <option>Baru</option>
-                        </select></label></div><label>Harga (Rp)<input name="price" type="number" min="1"
+                        </select></label></div><label><span>Harga (Rp)<span class="required" aria-hidden="true">*</span></span><input name="price" type="number" min="1"
                         max="100000000" step="1" required placeholder="35000"><span id="price-preview"
-                        class="field-hint"></span></label><label>Deskripsi<textarea
+                        class="field-hint"></span></label><label><span>Deskripsi<span class="required" aria-hidden="true">*</span></span><textarea
                         name="description" minlength="10" maxlength="500" required rows="4"
                         placeholder="Jelaskan kondisi dan detail barang (minimal 10 karakter)."></textarea><span
                         id="description-count" class="char-count">0/500 karakter</span></label>
-                <div class="form-row"><label>Nama penjual<input name="seller" required maxlength="60"
+                <div class="form-row"><label><span>Nama penjual<span class="required" aria-hidden="true">*</span></span><input name="seller" required maxlength="60"
                             placeholder="Nama kamu"></label><label>Nomor WhatsApp (opsional)<input name="phone"
                             type="tel" pattern="[0-9+ \(\)\-]{8,20}" placeholder="08xxxxxxxxxx"></label></div><label>Foto
                     barang (opsional, maks. 500 KB)<input id="photo" type="file"
