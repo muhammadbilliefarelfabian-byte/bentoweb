@@ -1024,3 +1024,13 @@ dialog .btn {
     color: #b42318;
     margin-left: 2px
 }
+
+/* Kolom samping form jual: pratinjau kartu dan tips */
+.sell-side {
+    display: grid;
+    gap: 22px
+}
+
+.card-preview .product {
+    max-width: 280px
+}

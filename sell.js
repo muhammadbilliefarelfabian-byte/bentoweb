@@ -45,6 +45,7 @@ function clearPhoto() {
   photoInput.value = '';
   preview.hidden = true;
   preview.querySelector('img').removeAttribute('src');
+  updateCardPreview();
 }
 
 function showPhotoError(text) {
@@ -68,6 +69,7 @@ photoInput.addEventListener('change', async () => {
   try {
     preview.querySelector('img').src = await readPhoto(file);
     preview.hidden = false;
+    updateCardPreview();
   } catch {
     clearPhoto();
     showPhotoError('Foto gagal dibaca. Coba pilih foto lain.');
@@ -124,6 +126,35 @@ function updatePhoneHint() {
 
 phone.addEventListener('input', updatePhoneHint);
 
+// Pratinjau kartu produk seperti yang akan tampil di katalog, diperbarui saat form diisi.
+const cardPreview = document.querySelector('#card-preview');
+
+function updateCardPreview() {
+  const value = Number(price.value);
+  const photoSrc = preview.hidden ? '' : preview.querySelector('img').src;
+  const p = {
+    id: 'preview',
+    name: form.elements.name.value.trim() || 'Nama barang',
+    category: form.elements.category.value || 'Kategori',
+    condition: form.elements.condition.value || 'Kondisi',
+    seller: form.elements.seller.value.trim() || 'Nama penjual',
+    photo: photoSrc
+  };
+  cardPreview.innerHTML = `
+    <article class="product">
+      ${KM.art(p)}
+      <div class="product-body">
+        <span class="category">${KM.esc(p.category)}</span>
+        <h3>${KM.esc(p.name)}</h3>
+        <div class="price">${value > 0 ? KM.money(value) : 'Rp —'}</div>
+        <div class="seller">Penjual: ${KM.esc(p.seller)}</div>
+      </div>
+    </article>`;
+}
+
+form.addEventListener('input', updateCardPreview);
+form.addEventListener('change', updateCardPreview);
+
 // Simpan draf isian (tanpa foto) agar tidak hilang saat halaman tertutup atau dimuat ulang.
 const DRAFT_KEY = 'km-sell-draft';
 const DRAFT_FIELDS = ['name', 'category', 'condition', 'price', 'description', 'seller', 'phone'];
@@ -172,6 +203,7 @@ document.querySelector('#clear-form').addEventListener('click', () => {
   updateDescriptionCount();
   updatePricePreview();
   updatePhoneHint();
+  updateCardPreview();
   Object.keys(FIELD_MESSAGES).forEach(name => setFieldError(form.elements[name], ''));
   msg.textContent = 'Form dikosongkan.';
   form.elements.name.focus();
@@ -306,3 +338,4 @@ if (loadDraft()) msg.textContent = 'Draf sebelumnya dipulihkan. Foto perlu dipil
 updateDescriptionCount();
 updatePricePreview();
 updatePhoneHint();
+updateCardPreview();
