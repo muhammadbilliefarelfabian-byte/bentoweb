@@ -209,12 +209,12 @@ document.querySelector('#clear-form').addEventListener('click', () => {
   form.elements.name.focus();
 });
 
-// Simpan barang baru. Mengembalikan true jika berhasil, false jika ada kesalahan.
+// Simpan barang baru. Mengembalikan objek produk jika berhasil, null jika ada kesalahan.
 async function publish() {
   const data = Object.fromEntries(new FormData(form));
   if (String(data.description).trim().length < 10) {
     msg.textContent = 'Deskripsi minimal 10 karakter.';
-    return false;
+    return null;
   }
 
   const file = photoInput.files[0];
@@ -223,26 +223,26 @@ async function publish() {
     const error = photoError(file);
     if (error) {
       msg.textContent = error;
-      return false;
+      return null;
     }
     try {
       photo = await readPhoto(file);
     } catch {
       msg.textContent = 'Foto gagal dibaca.';
-      return false;
+      return null;
     }
   }
 
   const product = buildProduct(data, photo);
   if (!product.name || !product.seller) {
     msg.textContent = 'Nama barang dan penjual wajib diisi.';
-    return false;
+    return null;
   }
   if (!KM.write('km-products', [product, ...KM.read('km-products', [])])) {
     msg.textContent = 'Penyimpanan penuh atau tidak tersedia. Coba foto lebih kecil.';
-    return false;
+    return null;
   }
-  return true;
+  return product;
 }
 
 // Pesan kesalahan per kolom, ditampilkan langsung di bawah kolom yang bermasalah.
@@ -322,7 +322,12 @@ form.addEventListener('submit', async e => {
   submitButton.disabled = true;
   submitButton.textContent = 'Menyimpan...';
 
-  if (await publish()) {
+  const product = await publish();
+  if (product) {
+    // Tanda untuk halaman katalog agar menampilkan notifikasi berhasil.
+    try {
+      sessionStorage.setItem('km-published', JSON.stringify({ id: product.id, name: product.name }));
+    } catch { /* notifikasi dilewati jika penyimpanan sesi tidak tersedia */ }
     clearDraft();
     form.reset();
     msg.textContent = 'Barang berhasil disimpan. Mengarahkan ke katalog...';

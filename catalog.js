@@ -250,3 +250,17 @@ if ('IntersectionObserver' in window && navHome && navCatalog) {
 
 // Tahun di footer mengikuti tanggal perangkat agar tidak perlu diubah manual.
 document.querySelector('#footer-year').textContent = new Date().getFullYear();
+
+// Notifikasi setelah barang berhasil dipublikasikan dari form jual barang.
+function readPublished() {
+  try {
+    const info = JSON.parse(sessionStorage.getItem('km-published'));
+    sessionStorage.removeItem('km-published');
+    return info && typeof info.name === 'string' ? info : null;
+  } catch {
+    return null;
+  }
+}
+
+const published = readPublished();
+if (published) KM.toast(`"${published.name}" berhasil dipublikasikan.`);
