@@ -107,6 +107,7 @@ function render(keepPage) {
   document.querySelector('#result-count').textContent =
     keyword ? `${items.length} produk untuk "${keyword}"` : `${items.length} produk`;
   document.querySelector('#empty').hidden = items.length > 0;
+  document.querySelector('#clear-search').hidden = !keyword;
 
   grid.innerHTML = items.slice(0, shown).map(p => productCard(p, q)).join('');
   const remaining = items.length - shown;
@@ -147,6 +148,12 @@ search.addEventListener('input', () => {
 sort.addEventListener('change', render);
 conditionFilter.addEventListener('change', render);
 priceFilter.addEventListener('change', render);
+document.querySelector('#clear-search').addEventListener('click', () => {
+  search.value = '';
+  render();
+  search.focus();
+});
+
 loadMore.addEventListener('click', () => {
   shown += PAGE_SIZE;
   render(true);
