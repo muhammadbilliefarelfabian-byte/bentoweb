@@ -41,7 +41,7 @@ function availableProducts() {
 function filterProducts(products, q) {
   return products.filter(p =>
     (category === 'Semua' || p.category === category) &&
-    [p.name, p.description, p.category].some(s => String(s).toLowerCase().includes(q))
+    [p.name, p.description, p.category, p.seller].some(s => String(s ?? '').toLowerCase().includes(q))
   );
 }
 
