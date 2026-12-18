@@ -898,3 +898,12 @@ dialog .btn {
     border-radius: 4px;
     padding: 0 2px
 }
+
+/* Baris filter boleh turun ke baris baru agar kolom pencarian tidak terlalu sempit */
+.filter {
+    flex-wrap: wrap
+}
+
+.filter .search {
+    min-width: min(100%, 280px)
+}
