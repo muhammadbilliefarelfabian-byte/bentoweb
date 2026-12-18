@@ -1009,3 +1009,13 @@ dialog .btn {
 .form-actions .btn[type="submit"] {
     flex: 1
 }
+
+.form label .field-error {
+    margin: 0;
+    font-size: 12px
+}
+
+.form [aria-invalid="true"] {
+    border-color: #b42318;
+    background: #fff7f6
+}

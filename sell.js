@@ -149,6 +149,7 @@ document.querySelector('#clear-form').addEventListener('click', () => {
   clearDraft();
   updateDescriptionCount();
   updatePricePreview();
+  Object.keys(FIELD_MESSAGES).forEach(name => setFieldError(form.elements[name], ''));
   msg.textContent = 'Form dikosongkan.';
   form.elements.name.focus();
 });
@@ -189,6 +190,67 @@ async function publish() {
   return true;
 }
 
+// Pesan kesalahan per kolom, ditampilkan langsung di bawah kolom yang bermasalah.
+const FIELD_MESSAGES = {
+  name: 'Nama barang wajib diisi.',
+  category: 'Pilih kategori barang.',
+  condition: 'Pilih kondisi barang.',
+  price: 'Harga harus angka bulat antara 1 dan 100.000.000.',
+  description: 'Deskripsi minimal 10 karakter.',
+  seller: 'Nama penjual wajib diisi.',
+  phone: 'Nomor WhatsApp hanya boleh berisi angka, spasi, +, -, atau tanda kurung (8–20 karakter).'
+};
+
+form.noValidate = true;
+
+function setDescribedBy(field, id, on) {
+  const ids = new Set((field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
+  if (on) ids.add(id);
+  else ids.delete(id);
+  if (ids.size) field.setAttribute('aria-describedby', [...ids].join(' '));
+  else field.removeAttribute('aria-describedby');
+}
+
+function setFieldError(field, text) {
+  const id = `error-${field.name}`;
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement('span');
+    el.id = id;
+    el.className = 'field-error';
+    field.closest('label').append(el);
+  }
+  el.textContent = text;
+  el.hidden = !text;
+  if (text) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  setDescribedBy(field, id, Boolean(text));
+}
+
+function fieldInvalid(field) {
+  if (field.name === 'description') return field.value.trim().length < 10;
+  if (field.name === 'name' || field.name === 'seller') return field.value.trim() === '' || !field.checkValidity();
+  return !field.checkValidity();
+}
+
+// Periksa semua kolom, tandai yang salah, dan fokus ke kolom salah pertama.
+function validateFields() {
+  let first = null;
+  Object.keys(FIELD_MESSAGES).forEach(name => {
+    const field = form.elements[name];
+    const invalid = fieldInvalid(field);
+    setFieldError(field, invalid ? FIELD_MESSAGES[name] : '');
+    if (invalid && !first) first = field;
+  });
+  if (first) first.focus();
+  return !first;
+}
+
+// Pesan kesalahan hilang begitu kolom diperbaiki.
+form.addEventListener('input', e => {
+  if (e.target.getAttribute('aria-invalid') === 'true' && !fieldInvalid(e.target)) setFieldError(e.target, '');
+});
+
 // Tombol dinonaktifkan selama proses agar barang tidak tersimpan dua kali.
 const submitButton = form.querySelector('button[type="submit"]');
 const submitLabel = submitButton.textContent;
@@ -196,7 +258,11 @@ let submitting = false;
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (submitting || !form.reportValidity()) return;
+  if (submitting) return;
+  if (!validateFields()) {
+    msg.textContent = 'Periksa kembali kolom yang ditandai merah.';
+    return;
+  }
   submitting = true;
   submitButton.disabled = true;
   submitButton.textContent = 'Menyimpan...';
