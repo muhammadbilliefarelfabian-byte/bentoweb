@@ -120,6 +120,7 @@ function render(keepPage) {
   loadMore.textContent = `Muat lebih banyak (${Math.min(remaining, PAGE_SIZE)} lagi)`;
 
   const all = availableProducts();
+  document.querySelector('#hero-stock').textContent = ` ${all.length} barang siap dibeli.`;
   const total = c => c === 'Semua' ? all.length : all.filter(p => p.category === c).length;
   categories.innerHTML = cats.map(c =>
     `<button class="chip ${c === category ? 'active' : ''}" data-category="${c}" aria-pressed="${c === category}">${c} <span class="chip-count">${total(c)}</span></button>`
