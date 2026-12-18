@@ -1074,3 +1074,14 @@ dialog .btn {
     flex-direction: column;
     gap: 2px
 }
+
+.my-listings-list .listing-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.my-listings-list [data-confirm="yes"] {
+    border-color: #b42318;
+    color: #b42318
+}

@@ -352,9 +352,45 @@ function renderMyListings() {
         <b>${KM.esc(p.name)}</b>
         <span class="muted small">${KM.esc(p.category)} · ${KM.esc(p.condition)}</span>
       </div>
-      <span class="price">${KM.money(Number(p.price) || 0)}</span>
+      <span class="listing-actions">
+        <span class="price">${KM.money(Number(p.price) || 0)}</span>
+        <button class="btn secondary" type="button" data-remove="${KM.esc(p.id)}"
+          aria-label="Hapus ${KM.esc(p.name)}">Hapus</button>
+      </span>
     </li>`).join('');
 }
+
+// Hapus barang milik sendiri. Klik pertama meminta konfirmasi, klik kedua menghapus.
+myListings.addEventListener('click', e => {
+  const button = e.target.closest('[data-remove]');
+  if (!button) return;
+  const name = button.closest('li').querySelector('b').textContent;
+  if (button.dataset.confirm !== 'yes') {
+    button.dataset.confirm = 'yes';
+    button.textContent = 'Yakin hapus?';
+    button.setAttribute('aria-label', `Yakin hapus ${name}?`);
+    return;
+  }
+  const id = button.dataset.remove;
+  const items = KM.read('km-products', []).filter(p => !(p && p.id === id));
+  if (!KM.write('km-products', items)) {
+    KM.toast('Penyimpanan browser tidak tersedia.');
+    return;
+  }
+  renderMyListings();
+  KM.count();
+  KM.toast(`"${name}" dihapus dari katalog.`);
+});
+
+// Konfirmasi dibatalkan jika fokus berpindah dari tombol hapus.
+myListings.addEventListener('focusout', e => {
+  const button = e.target.closest('[data-remove]');
+  if (!button || button.dataset.confirm !== 'yes') return;
+  const name = button.closest('li').querySelector('b').textContent;
+  delete button.dataset.confirm;
+  button.textContent = 'Hapus';
+  button.setAttribute('aria-label', `Hapus ${name}`);
+});
 
 if (loadDraft()) msg.textContent = 'Draf sebelumnya dipulihkan. Foto perlu dipilih ulang.';
 updateDescriptionCount();
