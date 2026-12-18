@@ -958,3 +958,19 @@ dialog .btn {
     gap: 16px;
     flex-wrap: wrap
 }
+
+/* Pratinjau foto di form jual barang */
+.photo-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.photo-preview img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: white
+}
