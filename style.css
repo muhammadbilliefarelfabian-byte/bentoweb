@@ -934,3 +934,21 @@ dialog .btn {
 .product h3 {
     cursor: pointer
 }
+
+/* Tautan lewati navigasi, hanya terlihat saat mendapat fokus keyboard */
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none
+}
+
+.skip-link:focus {
+    top: 12px
+}
