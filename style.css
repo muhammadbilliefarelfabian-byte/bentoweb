@@ -890,3 +890,11 @@ dialog .btn {
 .product-art .photo-placeholder[hidden] {
     display: none !important
 }
+
+/* Sorotan kata kunci pada hasil pencarian katalog */
+.product mark {
+    background: var(--lime);
+    color: inherit;
+    border-radius: 4px;
+    padding: 0 2px
+}

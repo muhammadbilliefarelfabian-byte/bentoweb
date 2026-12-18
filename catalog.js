@@ -54,15 +54,25 @@ function sortProducts(items, mode) {
   return sorted;
 }
 
-function productCard(p) {
+// Tandai bagian teks yang cocok dengan kata kunci. Setiap potongan tetap di-escape.
+function highlight(text, q) {
+  const value = String(text ?? '');
+  if (!q) return KM.esc(value);
+  const pattern = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return value.split(pattern)
+    .map((part, i) => i % 2 ? `<mark>${KM.esc(part)}</mark>` : KM.esc(part))
+    .join('');
+}
+
+function productCard(p, q = '') {
   return `
     <article class="product">
       ${KM.art(p)}
       <div class="product-body">
         <span class="category">${KM.esc(p.category)}</span>
-        <h3>${KM.esc(p.name)}</h3>
+        <h3>${highlight(p.name, q)}</h3>
         <div class="price">${KM.money(p.price)}</div>
-        <div class="seller">Penjual: ${KM.esc(p.seller)}</div>
+        <div class="seller">Penjual: ${highlight(p.seller, q)}</div>
         <div class="product-actions">
           <button class="btn secondary" data-detail="${KM.esc(p.id)}">Detail</button>
           <button class="btn primary" data-add="${KM.esc(p.id)}">+ Keranjang</button>
@@ -82,7 +92,7 @@ function render() {
     keyword ? `${items.length} produk untuk "${keyword}"` : `${items.length} produk`;
   document.querySelector('#empty').hidden = items.length > 0;
 
-  grid.innerHTML = items.map(productCard).join('');
+  grid.innerHTML = items.map(p => productCard(p, q)).join('');
 
   const all = availableProducts();
   const total = c => c === 'Semua' ? all.length : all.filter(p => p.category === c).length;
