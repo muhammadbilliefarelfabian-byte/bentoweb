@@ -4,6 +4,7 @@ const form = document.querySelector('#sell-form');
 const msg = document.querySelector('#form-message');
 const photoInput = document.querySelector('#photo');
 const preview = document.querySelector('#photo-preview');
+const photoErrorText = document.querySelector('#photo-error');
 
 const MAX_PHOTO_SIZE = 500 * 1024;
 const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -40,22 +41,38 @@ function buildProduct(data, photo) {
   };
 }
 
-// Tampilkan pratinjau foto yang dipilih sebelum barang dipublikasikan.
-photoInput.addEventListener('change', async () => {
-  const file = photoInput.files[0];
-  preview.hidden = true;
-  if (!file || photoError(file)) return;
-  try {
-    preview.querySelector('img').src = await readPhoto(file);
-    preview.hidden = false;
-  } catch { /* pratinjau dilewati jika foto gagal dibaca */ }
-});
-
 function clearPhoto() {
   photoInput.value = '';
   preview.hidden = true;
   preview.querySelector('img').removeAttribute('src');
 }
+
+function showPhotoError(text) {
+  photoErrorText.textContent = text;
+  photoErrorText.hidden = !text;
+}
+
+// Foto diperiksa saat dipilih: foto yang tidak sesuai langsung ditolak dengan pesan,
+// foto yang valid ditampilkan sebagai pratinjau.
+photoInput.addEventListener('change', async () => {
+  const file = photoInput.files[0];
+  preview.hidden = true;
+  showPhotoError('');
+  if (!file) return;
+  const error = photoError(file);
+  if (error) {
+    clearPhoto();
+    showPhotoError(error);
+    return;
+  }
+  try {
+    preview.querySelector('img').src = await readPhoto(file);
+    preview.hidden = false;
+  } catch {
+    clearPhoto();
+    showPhotoError('Foto gagal dibaca. Coba pilih foto lain.');
+  }
+});
 
 document.querySelector('#remove-photo').addEventListener('click', () => {
   clearPhoto();

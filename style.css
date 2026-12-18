@@ -974,3 +974,11 @@ dialog .btn {
     border: 1px solid var(--line);
     background: white
 }
+
+/* Pesan kesalahan di bawah kolom form */
+.field-error {
+    margin: -8px 0 0;
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 700
+}
