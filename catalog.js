@@ -51,6 +51,7 @@ function sortProducts(items, mode) {
   if (mode === 'low') sorted.sort((a, b) => a.price - b.price);
   if (mode === 'high') sorted.sort((a, b) => b.price - a.price);
   if (mode === 'name') sorted.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+  if (mode === 'name-desc') sorted.sort((a, b) => b.name.localeCompare(a.name, 'id'));
   return sorted;
 }
 
