@@ -233,9 +233,17 @@ detail.addEventListener('click', e => {
 document.querySelector('#close-detail').addEventListener('click', () => detail.close());
 
 const toTop = document.querySelector('#to-top');
-window.addEventListener('scroll', () => {
+const pageFooter = document.querySelector('footer');
+
+// Saat footer terlihat, tombol naik agar tidak menutupi teks footer.
+function placeToTop() {
   toTop.hidden = window.scrollY < 600;
-}, { passive: true });
+  const overlap = window.innerHeight - pageFooter.getBoundingClientRect().top;
+  toTop.style.bottom = overlap > 0 ? `${overlap + 22}px` : '';
+}
+
+window.addEventListener('scroll', placeToTop, { passive: true });
+window.addEventListener('resize', placeToTop);
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 loadFilter();
