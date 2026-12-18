@@ -102,6 +102,28 @@ function updatePricePreview() {
 
 price.addEventListener('input', updatePricePreview);
 
+// Tunjukkan nomor WhatsApp yang akan dipakai pembeli, dengan aturan yang sama seperti KM.contact.
+const phone = form.elements.phone;
+const phoneHint = document.querySelector('#phone-hint');
+
+function updatePhoneHint() {
+  let digits = phone.value.replace(/\D/g, '');
+  if (!digits) {
+    phoneHint.textContent = 'Kosongkan jika tidak ingin dihubungi lewat WhatsApp.';
+    return;
+  }
+  if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+  if (!digits.startsWith('62')) {
+    phoneHint.textContent = 'Nomor Indonesia biasanya diawali 08 atau 62.';
+  } else if (digits.length < 8 || digits.length > 15) {
+    phoneHint.textContent = 'Nomor WhatsApp terlalu pendek atau terlalu panjang.';
+  } else {
+    phoneHint.textContent = `Pembeli akan menghubungi wa.me/${digits}`;
+  }
+}
+
+phone.addEventListener('input', updatePhoneHint);
+
 // Simpan draf isian (tanpa foto) agar tidak hilang saat halaman tertutup atau dimuat ulang.
 const DRAFT_KEY = 'km-sell-draft';
 const DRAFT_FIELDS = ['name', 'category', 'condition', 'price', 'description', 'seller', 'phone'];
@@ -149,6 +171,7 @@ document.querySelector('#clear-form').addEventListener('click', () => {
   clearDraft();
   updateDescriptionCount();
   updatePricePreview();
+  updatePhoneHint();
   Object.keys(FIELD_MESSAGES).forEach(name => setFieldError(form.elements[name], ''));
   msg.textContent = 'Form dikosongkan.';
   form.elements.name.focus();
@@ -282,3 +305,4 @@ form.addEventListener('submit', async e => {
 if (loadDraft()) msg.textContent = 'Draf sebelumnya dipulihkan. Foto perlu dipilih ulang.';
 updateDescriptionCount();
 updatePricePreview();
+updatePhoneHint();

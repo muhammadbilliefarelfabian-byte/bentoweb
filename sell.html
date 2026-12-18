@@ -47,7 +47,8 @@
                         id="description-count" class="char-count">0/500 karakter</span></label>
                 <div class="form-row"><label><span>Nama penjual<span class="required" aria-hidden="true">*</span></span><input name="seller" required maxlength="60"
                             placeholder="Nama kamu"></label><label>Nomor WhatsApp (opsional)<input name="phone"
-                            type="tel" pattern="[0-9+ \(\)\-]{8,20}" placeholder="08xxxxxxxxxx"></label></div><label>Foto
+                            type="tel" pattern="[0-9+ \(\)\-]{8,20}" placeholder="08xxxxxxxxxx" aria-describedby="phone-hint"><span
+                            id="phone-hint" class="field-hint"></span></label></div><label>Foto
                     barang (opsional, maks. 500 KB)<input id="photo" type="file"
                         accept="image/png,image/jpeg,image/webp"></label>
                 <p id="photo-error" class="field-error" role="alert" hidden></p>
