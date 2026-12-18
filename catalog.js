@@ -247,3 +247,6 @@ if ('IntersectionObserver' in window && navHome && navCatalog) {
     navHome.classList.toggle('active', !entry.isIntersecting);
   }, { rootMargin: '-40% 0px -40% 0px' }).observe(document.querySelector('#produk'));
 }
+
+// Tahun di footer mengikuti tanggal perangkat agar tidak perlu diubah manual.
+document.querySelector('#footer-year').textContent = new Date().getFullYear();

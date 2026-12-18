@@ -952,3 +952,9 @@ dialog .btn {
 .skip-link:focus {
     top: 12px
 }
+
+.footer-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap
+}
