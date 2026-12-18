@@ -982,3 +982,14 @@ dialog .btn {
     font-size: 13px;
     font-weight: 700
 }
+
+.char-count {
+    align-self: flex-end;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600
+}
+
+.char-count.too-short {
+    color: #b42318
+}

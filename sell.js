@@ -79,6 +79,18 @@ document.querySelector('#remove-photo').addEventListener('click', () => {
   photoInput.focus();
 });
 
+// Penghitung karakter deskripsi: merah selama belum mencapai 10 karakter.
+const description = form.elements.description;
+const descriptionCount = document.querySelector('#description-count');
+
+function updateDescriptionCount() {
+  const length = description.value.trim().length;
+  descriptionCount.textContent = `${description.value.length}/${description.maxLength} karakter`;
+  descriptionCount.classList.toggle('too-short', length > 0 && length < 10);
+}
+
+description.addEventListener('input', updateDescriptionCount);
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
