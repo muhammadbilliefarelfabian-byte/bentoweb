@@ -177,6 +177,8 @@ categories.addEventListener('click', e => {
 document.querySelector('#reset-filter').addEventListener('click', () => {
   search.value = '';
   sort.value = 'default';
+  conditionFilter.value = '';
+  priceFilter.value = '';
   category = 'Semua';
   render();
   KM.toast('Filter dikembalikan ke awal.');
