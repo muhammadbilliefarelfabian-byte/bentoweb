@@ -153,13 +153,12 @@ document.querySelector('#clear-form').addEventListener('click', () => {
   form.elements.name.focus();
 });
 
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!form.reportValidity()) return;
+// Simpan barang baru. Mengembalikan true jika berhasil, false jika ada kesalahan.
+async function publish() {
   const data = Object.fromEntries(new FormData(form));
   if (String(data.description).trim().length < 10) {
     msg.textContent = 'Deskripsi minimal 10 karakter.';
-    return;
+    return false;
   }
 
   const file = photoInput.files[0];
@@ -168,29 +167,50 @@ form.addEventListener('submit', async e => {
     const error = photoError(file);
     if (error) {
       msg.textContent = error;
-      return;
+      return false;
     }
     try {
       photo = await readPhoto(file);
     } catch {
       msg.textContent = 'Foto gagal dibaca.';
-      return;
+      return false;
     }
   }
 
   const product = buildProduct(data, photo);
   if (!product.name || !product.seller) {
     msg.textContent = 'Nama barang dan penjual wajib diisi.';
-    return;
+    return false;
   }
   if (!KM.write('km-products', [product, ...KM.read('km-products', [])])) {
     msg.textContent = 'Penyimpanan penuh atau tidak tersedia. Coba foto lebih kecil.';
+    return false;
+  }
+  return true;
+}
+
+// Tombol dinonaktifkan selama proses agar barang tidak tersimpan dua kali.
+const submitButton = form.querySelector('button[type="submit"]');
+const submitLabel = submitButton.textContent;
+let submitting = false;
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (submitting || !form.reportValidity()) return;
+  submitting = true;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Menyimpan...';
+
+  if (await publish()) {
+    clearDraft();
+    form.reset();
+    msg.textContent = 'Barang berhasil disimpan. Mengarahkan ke katalog...';
+    location.href = 'index.html#produk';
     return;
   }
-  clearDraft();
-  form.reset();
-  msg.textContent = 'Barang berhasil disimpan. Mengarahkan ke katalog...';
-  location.href = 'index.html#produk';
+  submitting = false;
+  submitButton.disabled = false;
+  submitButton.textContent = submitLabel;
 });
 
 if (loadDraft()) msg.textContent = 'Draf sebelumnya dipulihkan. Foto perlu dipilih ulang.';
