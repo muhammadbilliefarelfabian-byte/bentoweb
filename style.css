@@ -999,3 +999,13 @@ dialog .btn {
     font-size: 12px;
     font-weight: 600
 }
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.form-actions .btn[type="submit"] {
+    flex: 1
+}

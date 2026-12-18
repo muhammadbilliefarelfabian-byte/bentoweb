@@ -141,6 +141,18 @@ form.addEventListener('input', e => {
   if (DRAFT_FIELDS.includes(e.target.name)) saveDraft();
 });
 
+// Kosongkan semua isian, foto, dan draf untuk mulai dari awal.
+document.querySelector('#clear-form').addEventListener('click', () => {
+  form.reset();
+  clearPhoto();
+  showPhotoError('');
+  clearDraft();
+  updateDescriptionCount();
+  updatePricePreview();
+  msg.textContent = 'Form dikosongkan.';
+  form.elements.name.focus();
+});
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
